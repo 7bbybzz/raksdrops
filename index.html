@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Claim Processing...</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@600;700&family=Satoshi:wght@500;700;900&display=swap');
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Satoshi', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box {
+      text-align: center;
+      padding: 50px 30px;
+      border: 2px solid #00ff9d;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(10,10,20,0.95), rgba(0,20,15,0.95));
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 80px rgba(0, 255, 157, 0.5);
+      max-width: 92%;
+      animation: entry 1.4s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, #00ff9d, #00d68f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .timer {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 7rem;
+      font-weight: 900;
+      color: #00ff9d;
+      text-shadow: 0 0 40px #00ff9d;
+      line-height: 1;
+      margin: 20px 0;
+    }
+
+    .status {
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      margin: 25px 0;
+      opacity: 0;
+      animation: fadeUp 1s forwards 0.8s;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 16px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 35px 0;
+      border: 1px solid #00ff9d44;
+      opacity: 0;
+      animation: fadeUp 1s forwards 1.2s;
+    }
+
+    .bar-fill {
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, #00ff9d, #00d68f);
+      border-radius: 10px;
+      animation: fill 10s linear forwards;
+      box-shadow: 0 0 30px #00ff9d;
+    }
+
+    .claimed {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #ff3366;
+      text-shadow: 0 0 40px #ff3366;
+      letter-spacing: 3px;
+      line-height: 1.2;
+      opacity:0;
+      transform: scale(0.8);
+    }
+
+    .footer {
+      font-size: 1.4rem;
+      margin-top: 35px;
+      opacity:0;
+      animation: fadeUp 1.2s forwards 11s;
+    }
+
+    .tg { color:#00ff9d; font-weight:900; }
+
+    .flash { 
+      position:fixed; top:0; left:0; width:100vw; height:100vh;
+      background:#ff3366; opacity:0; pointer-events:none;
+      animation: redFlash 0.8s 9.9s;
+    }
+
+    @keyframes entry {
+      from { opacity:0; transform:scale(0.9) translateY(40px); }
+      to { opacity:1; transform:scale(1) translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity:1; transform:translateY(0); }
+      from { opacity:0; transform:translateY(30px); }
+    }
+
+    @keyframes fill {
+      to { width:100%; }
+    }
+
+    @keyframes redFlash {
+      0% { opacity:0; }
+      15%, 85% { opacity:0.45; }
+      100% { opacity:0; }
+    }
+
+    @keyframes hardShake {
+      0%,100% { transform:translateX(0); }
+      10%,30%,50%,70%,90% { transform:translateX(-12px); }
+      20%,40%,60%,80% { transform:translateX(12px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flash"></div>
+
+  <div class="box">
+    <h1>CLAIM SECURED</h1>
+    <div class="timer" id="timer">10</div>
+    <div class="status">VERIFYING STOCK ALLOCATION...</div>
+    <div class="bar-bg"><div class="bar-fill"></div></div>
+
+    <div class="claimed" id="claimed">
+      ALREADY CLAIMED<br>BY ANOTHER PERSON
+    </div>
+
+    <div class="footer" id="footer">
+      Next drop is reserved.<br>
+      Hit <span class="tg">@rakrunnin</span> on Telegram for guaranteed pairs.
+    </div>
+  </div>
+
+<script>
+let time = 10;
+const timerEl = document.getElementById('timer');
+const claimedEl = document.getElementById('claimed');
+const footerEl = document.getElementById('footer');
+
+const countdown = setInterval(() => {
+  time--;
+  timerEl.textContent = time;
+
+  if (time <= 0) {
+    clearInterval(countdown);
+    timerEl.style.display = 'none';
+    claimedEl.style.cssText = 'opacity:1; transform:scale(1); animation: hardShake 0.8s ease-in-out;';
+    document.querySelector('.box').style.borderColor = '#ff3366';
+    document.querySelector('.box').style.boxShadow = '0 0 90px rgba(255,51,102,0.7)';
+    setTimeout(() => footerEl.style.opacity = '1', 800);
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
